@@ -1,0 +1,16 @@
+{
+  "name": "editpdfcorev1",
+  "version": "1.0.0",
+  "description": "Editor de PDF local, ligero y original: anota, edita, organiza páginas y exporta.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": ["pdf", "editor", "annotations", "pdfjs", "pdf-lib"],
+  "license": "MIT",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
