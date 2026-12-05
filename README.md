@@ -2,7 +2,7 @@
 
 Editor de PDF ligero que funciona **100 % en tu navegador**. No sube tus documentos a ningún servidor: todo el procesado (render, anotaciones y exportación) ocurre en local.
 
-> Implementación original construida con [pdf.js](https://mozilla.github.io/pdf.js/) (render) y [pdf-lib](https://pdf-lib.js.org/) (exportación). No contiene código, recursos ni marcas de Foxit PDF Editor ni de ningún otro producto propietario.
+> Implementación original construida con [pdf.js](https://mozilla.github.io/pdf.js/) (render) y [pdf-lib](https://pdf-lib.js.org/) (exportación). No contiene código ni marcas de productos propietarios. Los datos de fuentes estándar de PDFium (`Standard*.pfb`) se distribuyen con pdf.js bajo licencia BSD y se detallan en [Créditos y licencias](#créditos-y-licencias).
 
 ## Cómo iniciar
 
@@ -21,6 +21,24 @@ npm start
 > Es necesario usar el servidor incluido: los módulos ES y el worker de pdf.js no cargan con `file://`, y el servidor fija los tipos MIME correctos para `.mjs`.
 >
 > Las librerías ya están incluidas en `vendor/`. No necesitas ejecutar `npm install` para usar la aplicación; solo si quieres reinstalar o actualizar dependencias.
+
+## Desplegar en Vercel
+
+El repositorio incluye `vercel.json` y `scripts/build-static.mjs`. Vercel debe
+publicar la carpeta `dist/` como sitio estático; **no debe ejecutar
+`server.mjs`**.
+
+1. En Vercel, importa el repositorio `Jlineroe/editpdfcore`.
+2. En **Root Directory**, deja la raíz del repositorio (vacío).
+3. En **Framework Preset**, elige **Other**.
+4. En **Build Command**, escribe `npm run build`.
+5. En **Output Directory**, escribe `dist`.
+6. Despliega de nuevo.
+
+Si el proyecto ya existe, ve a **Settings → Build & Development Settings**,
+corrige esos campos y pulsa **Redeploy**. El error 404 con el texto «archivo no
+encontrado» indica que Vercel estaba ejecutando `server.mjs` en lugar de
+publicar los archivos estáticos.
 
 ## Funciones
 
@@ -119,14 +137,22 @@ Ningún archivo sale de tu equipo. No hay analítica ni conexiones externas en t
 
 ## Créditos y licencias
 
-Este proyecto es una implementación original e independiente. No está afiliado a Foxit ni incluye su código, recursos o marcas.
+Este proyecto es una implementación original e independiente. No está afiliado a ningún producto propietario ni incluye su código o marcas. Los datos de fuentes estándar de PDFium se detallan abajo y conservan su propia licencia.
 
 - **pdf.js** — Mozilla, licencia Apache 2.0. Texto de licencia en `vendor/pdfjs.LICENSE.txt`.
 - **pdf-lib** — Andrew Dillon y colaboradores, licencia MIT. Texto de licencia en `vendor/pdf-lib.LICENSE.txt`.
-- **@pdf-lib/fontkit** — licencia MIT. Texto de licencia en `vendor/fontkit.README.md`.
-- **Tesseract.js** — licencia Apache 2.0. Texto en `vendor/tesseract/tesseract.LICENSE.md`.
+- **@pdf-lib/fontkit** — licencia MIT. Texto de licencia en `vendor/fontkit.LICENSE.txt`.
+- **Tesseract.js** — licencia Apache 2.0. Texto en `vendor/tesseract/tesseract.LICENSE.md`; avisos de dependencias empaquetadas en `vendor/tesseract/*.LICENSE.txt`.
 - **tesseract.js-core** — licencia Apache 2.0. Texto en `vendor/tesseract/tesseract-core.LICENSE.txt`.
 - **Datos de idioma de Tesseract (`spa`, `eng`)** — tessdata_best, licencia Apache 2.0. Archivos `*.traineddata.gz` en `vendor/tesseract/lang/`.
 - **DejaVu Sans** — licencia libre Bitstream Vera / DejaVu. Texto de licencia en `vendor/DejaVu.LICENSE.txt`.
-- **Datos de fuentes estándar de pdf.js** (incluidos los archivos `Foxit*.pfb`) — Copyright PDFium Authors, licencia BSD de 3 cláusulas. Texto en `vendor/standard_fonts/LICENSE_FOXIT`. Son datos de fuentes estándar de PDFium distribuidos con pdf.js, no código ni marcas de Foxit PDF Editor.
+- **Datos de fuentes estándar de pdf.js** (archivos `Standard*.pfb`) — Copyright PDFium Authors, licencia BSD de 3 cláusulas. Texto en `vendor/standard_fonts/LICENSE_PDFIUM`. Son datos de fuentes estándar de PDFium distribuidos con pdf.js.
+- **Liberation Sans** — SIL Open Font License 1.1. Texto en `vendor/standard_fonts/LICENSE_LIBERATION`.
+- **Recursos CMap de Adobe** — BSD de 3 cláusulas. Texto en `vendor/cmaps/LICENSE`.
+
+El código original de este proyecto se distribuye bajo la licencia MIT incluida
+en `LICENSE` (Copyright © 2026 Jlineroe). Esa licencia no se aplica a los
+componentes de `vendor/`, que conservan sus propias licencias. La lista completa
+de componentes, versiones y avisos está en
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 

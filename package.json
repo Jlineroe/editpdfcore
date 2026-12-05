@@ -5,9 +5,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "build": "node scripts/build-static.mjs"
   },
   "keywords": ["pdf", "editor", "annotations", "pdfjs", "pdf-lib"],
+  "author": "Jlineroe",
   "license": "MIT",
   "dependencies": {
     "pdf-lib": "^1.17.1",
