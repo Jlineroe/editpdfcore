@@ -434,15 +434,28 @@ button, input { font: inherit; color: inherit; }
 
 .resize-handle {
   position: absolute;
-  right: -6px; bottom: -6px;
-  width: 12px; height: 12px;
+  right: -7px; bottom: -7px;
+  width: 14px; height: 14px;
   border-radius: 3px;
   background: #fff;
   border: 1.5px solid var(--accent);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
   cursor: nwse-resize;
+  touch-action: none;
+  z-index: 2;
   display: none;
 }
+.resize-handle.resize-nw { left: -7px; top: -7px; right: auto; bottom: auto; cursor: nwse-resize; }
+.resize-handle.resize-ne { right: -7px; top: -7px; left: auto; bottom: auto; cursor: nesw-resize; }
+.resize-handle.resize-sw { left: -7px; bottom: -7px; right: auto; top: auto; cursor: nesw-resize; }
+.resize-handle.resize-se { right: -7px; bottom: -7px; left: auto; top: auto; cursor: nwse-resize; }
+/* Mantén los tiradores dentro del recorte de la página para que no
+   desaparezcan cuando la imagen está pegada a un borde. */
+.ann-image .resize-handle { width: 16px; height: 16px; }
+.ann-image .resize-handle.resize-nw { left: 2px; top: 2px; }
+.ann-image .resize-handle.resize-ne { right: 2px; top: 2px; }
+.ann-image .resize-handle.resize-sw { left: 2px; bottom: 2px; }
+.ann-image .resize-handle.resize-se { right: 2px; bottom: 2px; }
 .ann.selected .resize-handle { display: block; }
 
 /* ---------- tool dock ---------- */

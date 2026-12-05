@@ -1198,10 +1198,16 @@ function createAnnElement(ann, view) {
     el.append(img);
   }
 
-  const handle = document.createElement("div");
-  handle.className = "resize-handle";
-  handle.dataset.handle = "resize";
-  el.append(handle);
+  // Las imágenes se pueden redimensionar desde cualquiera de sus cuatro
+  // esquinas; el resto de anotaciones conserva un único tirador inferior.
+  const directions = ann.type === "image" ? ["nw", "ne", "sw", "se"] : ["se"];
+  for (const direction of directions) {
+    const handle = document.createElement("div");
+    handle.className = `resize-handle resize-${direction}`;
+    handle.dataset.handle = "resize";
+    handle.dataset.dir = direction;
+    el.append(handle);
+  }
 
   applyGeometry(el, ann, view.viewport);
   applyStyle(el, ann);

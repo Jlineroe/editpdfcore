@@ -325,7 +325,7 @@ function setTool(tool) {
     );
   refreshToolClasses();
   const hints = {
-    select: "Arrastra para mover. Doble clic en un texto para editarlo.",
+    select: "Arrastra para mover. Usa las esquinas para redimensionar. Doble clic en un texto para editarlo.",
     edittext: "Haz clic sobre un texto del PDF para editarlo in situ. Arrastra el tirador de la esquina para redimensionarlo.",
     text: "Haz clic en la página para escribir. La caja crece automáticamente al escribir.",
     highlight: "Arrastra sobre la zona a resaltar.",
@@ -1061,6 +1061,7 @@ function onPointerDown(event) {
         kind: "resize",
         ann,
         view,
+        dir: handle.dataset.dir ?? "se",
         start: point,
         orig: { x: ann.x, y: ann.y, w: ann.w, h: ann.h },
         pageId: ann.pageId,
@@ -1210,11 +1211,43 @@ function onPointerMove(event) {
   if (action.kind === "resize") {
     const dpx = point.px - action.start.px;
     const dpy = point.py - action.start.py;
-    const w = Math.max(8, action.orig.w + dpx);
-    const h = Math.max(8, action.orig.h - dpy);
+    const dir = action.dir ?? "se";
+    const minSize = 8;
+
+    // Cada esquina mueve sus dos lados. En coordenadas PDF, y crece hacia
+    // arriba: el lado inferior se desplaza con dpy y el superior permanece
+    // anclado, o al revés según la esquina.
+    let x = action.orig.x;
+    let y = action.orig.y;
+    let w = action.orig.w;
+    let h = action.orig.h;
+
+    if (dir.includes("w")) {
+      w = action.orig.w - dpx;
+      x = action.orig.x + dpx;
+      if (w < minSize) {
+        x = action.orig.x + action.orig.w - minSize;
+        w = minSize;
+      }
+    } else if (dir.includes("e")) {
+      w = Math.max(minSize, action.orig.w + dpx);
+    }
+
+    if (dir.includes("n")) {
+      h = Math.max(minSize, action.orig.h + dpy);
+    } else if (dir.includes("s")) {
+      h = action.orig.h - dpy;
+      y = action.orig.y + dpy;
+      if (h < minSize) {
+        y = action.orig.y + action.orig.h - minSize;
+        h = minSize;
+      }
+    }
+
+    ann.x = x;
+    ann.y = y;
     ann.w = w;
     ann.h = h;
-    ann.y = action.orig.y + (action.orig.h - h);
     updateAnnElement(ann);
     setDirty(true);
     return;
@@ -2033,6 +2066,12 @@ async function placeImage(file) {
   if (signature) {
     refreshToolClasses();
     scheduleFormInfo();
+  } else {
+    // Tras insertar una imagen, vuelve a Seleccionar para que se pueda mover y
+    // redimensionar directamente. Si se quedara activa la herramienta Imagen,
+    // arrastrar la imagen volvería a abrir el selector de archivos.
+    setTool("select");
+    statusHint("Imagen insertada. Arrastra las esquinas para redimensionarla.");
   }
 }
 
